@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOODHUB — 50 лучших промокодов на доставку еды</title>
+    <style>
+        :root { --bg: #f4f6f9; --card: #fff; --text: #18181b; --sub: #6b7280; --brd: #e5e7eb; --pbg: #f3f4f6; --acc: #ff5500; }
+        body.dark { --bg: #0f1115; --card: #181b21; --text: #f3f4f6; --sub: #9ca3af; --brd: #2a2e37; --pbg: #22262e; }
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: 0.3s; }
+        header { background: #18181b; color: #fff; padding: 35px 20px 50px; text-align: center; position: relative; }
+        .theme-btn { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.15); border: none; color: #fff; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .logo { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+        .logo span { color: var(--acc); }
+        .sub { color: #d1d5db; font-size: 15px; margin-bottom: 22px; }
+        .search { width: 100%; max-width: 540px; padding: 15px 18px; font-size: 16px; border: none; border-radius: 12px; outline: none; }
+        .wrap { max-width: 1160px; margin: -22px auto 40px; padding: 0 20px; }
+        .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+        .cbtn { background: var(--card); border: 1px solid var(--brd); padding: 10px 16px; border-radius: 22px; font-weight: bold; color: var(--text); cursor: pointer; }
+        .cbtn.active { background: var(--acc); color: #fff; border-color: var(--acc); }
+        .hot { background: linear-gradient(135deg, #ff5500, #ff2a5f); color: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
+        .hot h2 { margin: 0 0 5px; font-size: 20px; }
+        .hot p { margin: 0; font-size: 14px; }
+        .hact { display: flex; align-items: center; gap: 10px; }
+        .hcode { background: rgba(0,0,0,0.25); padding: 9px 14px; border-radius: 8px; font-weight: bold; border: 1px dashed #fff; }
+        .hbtn { background: #fff; color: #ff5500; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .cnt { text-align: center; color: var(--sub); font-size: 14px; margin-bottom: 18px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+        .card { background: var(--card); border: 1px solid var(--brd); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+        .ctop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .ava { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; font-size: 18px; }
+        .bdg { background: rgba(255,85,0,0.12); color: var(--acc); font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 8px; }
+        .card h3 { margin: 0 0 8px; font-size: 19px; }
+        .card p { color: var(--sub); font-size: 13px; margin: 0 0 15px; line-height: 1.4; }
+        .pbox { background: var(--pbg); padding: 9px; border-radius: 8px; font-weight: bold; margin-bottom: 10px; border: 1px dashed var(--sub); text-align: center; }
+        .btn { background: var(--acc); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="theme-btn" id="tbtn" onclick="toggleTheme()">🌙 Тёмная тема</button>
+        <div class="logo">FOOD<span>HUB</span></div>
+        <div class="sub">50 проверенных промокодов на доставку еды и продуктов</div>
+        <input type="text" class="search" id="q" placeholder="🔍 Найти ресторан или магазин..." onkeyup="filter()">
+    </header>
+    <div class="wrap">
+        <div class="cats">
+            <button class="cbtn active" onclick="setCat('all', this)">🔥 Все (50)</button>
+            <button class="cbtn" onclick="setCat('pizza', this)">🍕 Пицца</button>
+            <button class="cbtn" onclick="setCat('sushi', this)">🍣 Суши</button>
+            <button class="cbtn" onclick="setCat('grocery', this)">🛒 Продукты</button>
+            <button class="cbtn" onclick="setCat('fastfood', this)">🍔 Фастфуд</button>
+            <button class="cbtn" onclick="setCat('cafe', this)">☕ Кафе</button>
+        </div>
+        <div class="hot">
+            <div>
+                <h2>⚡ Акция дня: Яндекс Еда — скидка 400 ₽</h2>
+                <p>Максимальная выгода на первый заказ из любого ресторана от 1000 ₽</p>
+            </div>
+            <div class="hact">
+                <div class="hcode" id="hcode">EDA400</div>
+                <button class="hbtn" onclick="copyGo('hcode', 'https://yandex.ru', this)">Забрать</button>
+            </div>
+        </div>
+        <div class="cnt" id="cnt">Показано: 50</div>
+        <div class="grid" id="grid"></div>
+    </div>
+    <script>
+        const data = [
+            { n: "Додо Пицца", c: "pizza", cn: "Пицца", cl: "#ff6900", d: "Скидка 25% на первый заказ от 990 ₽", k: "DODO25", u: "https://dodopizza.ru" },
+            { n: "Папа Джонс", c: "pizza", cn: "Пицца", cl: "#007a53", d: "Пицца 30 см в подарок от 1499 ₽", k: "PAPA30", u: "https://papajohns.ru" },
+            { n: "Домино'с Пицца", c: "pizza", cn: "Пицца", cl: "#006491", d: "Скидка 30% на любую пиццу онлайн", k: "DOMINO30", u: "https://dominospizza.ru" },
+            { n: "Пицца Хат", c: "pizza", cn: "Пицца", cl: "#ee3124", d: "Вторая пицца бесплатно по коду", k: "HUT2FOR1", u: "https://pizzahut.ru" },
+            { n: "Алло! Пицца", c: "pizza", cn: "Пицца", cl: "#e63946", d: "Скидка 20% на доставку на дом", k: "ALLO20", u: "https://allopizza.su" },
+            { n: "Пицца Суши Вок", c: "pizza", cn: "Пицца", cl: "#f77f00", d: "Пицца в подарок от 1290 ₽", k: "PSW1290", u: "https://pizzasushiwok.ru" },
+            { n: "Томато Пицца", c: "pizza", cn: "Пицца", cl: "#d62828", d: "Скидка 300 ₽ на первый заказ", k: "TOMATO300", u: "https://tomato-pizza.ru" },
+            { n: "Сицилия Пицца", c: "pizza", cn: "Пицца", cl: "#2a9d8f", d: "Скидка 15% на комбо-наборы", k: "SICILIA15", u: "https://pizza-sicilia.ru" },
+            { n: "ПиццаФабрика", c: "pizza", cn: "Пицца", cl: "#e76f51", d: "Скидка 250 ₽ на заказ от 1100 ₽", k: "FABRIKA250", u: "https://pizzafabrika.ru" },
+            { n: "Zotman Pizza", c: "pizza", cn: "Пицца", cl: "#1d3557", d: "Римская пицца со скидкой 20%", k: "ZOTMAN20", u: "https://zotman.ru" },
+            { n: "Тануки", c: "sushi", cn: "Суши", cl: "#e63946", d: "Скидка 20% на первый заказ роллов", k: "TANUKI20", u: "https://tanuki.ru" },
+            { n: "Якитория", c: "sushi", cn: "Суши", cl: "#c1121f", d: "Филадельфия в подарок от 1500 ₽", k: "YAKI1500", u: "https://yakitoriya.ru" },
+            { n: "Суши Wok", c: "sushi", cn: "Суши", cl: "#fb8500", d: "Скидка 25% на все наборы и WOK", k: "WOK25", u: "https://sushiwok.ru" },
+            { n: "Много Лосося", c: "sushi", cn: "Суши", cl: "#ff758f", d: "Скидка 350 ₽ на первый заказ от 1400 ₽", k: "LOSOS350", u: "https://mnogolososya.ru" },
+            { n: "Суши Мастер", c: "sushi", cn: "Суши", cl: "#d90429", d: "Скидка 20% на сеты роллов", k: "MASTER20", u: "https://sushi-master.ru" },
+            { n: "Ёбидоёби", c: "sushi", cn: "Суши", cl: "#ef233c", d: "Скидка 300 ₽ на наборы от 1399 ₽", k: "YOBI300", u: "https://yobidoyobi.ru" },
+            { n: "Нияма", c: "sushi", cn: "Суши", cl: "#2b2d42", d: "Скидка 15% на всё меню онлайн", k: "NIYAMA15", u: "https://niyama.ru" },
+            { n: "Ваби Саби", c: "sushi", cn: "Суши", cl: "#457b9d", d: "Скидка 250 ₽ на японскую кухню", k: "VABI250", u: "https://vabisabi.ru" },
+            { n: "Суши Весла", c: "sushi", cn: "Суши", cl: "#f4a261", d: "Скидка 20% на лапшу и роллы", k: "VESLA20", u: "https://sushivesla.ru" },
+            { n: "Bluefin", c: "sushi", cn: "Суши", cl: "#023e8a", d: "Скидка 10% на премиум-роллы", k: "BLUEFIN10", u: "https://bluefin.moscow" },
+            { n: "Самокат", c: "grocery", cn: "Продукты", cl: "#ff335f", d: "Скидка 200 ₽ на продукты от 800 ₽", k: "SAMOKAT200", u: "https://samokat.ru" },
+            { n: "Яндекс Лавка", c: "grocery", cn: "Продукты", cl: "#ff5500", d: "Скидка 35% на первый заказ за 15 мин", k: "LAVKA35", u: "https://yandex.ru" },
+            { n: "ВкусВилл", c: "grocery", cn: "Продукты", cl: "#2b9348", d: "Скидка 250 ₽ на первый заказ", k: "VV250", u: "https://vkusvill.ru" },
+            { n: "Купер", c: "grocery", cn: "Продукты", cl: "#21a038", d: "Скидка 30% из супермаркетов", k: "KUPER30", u: "https://kuper.ru" },
+            { n: "Пятёрочка", c: "grocery", cn: "Продукты", cl: "#e51c24", d: "Скидка 25% + бесплатная доставка", k: "5KA25", u: "https://5ka.ru" },
+            { n: "Магнит", c: "grocery", cn: "Продукты", cl: "#e60000", d: "Скидка 20% на заказ от 1000 ₽", k: "MAGNIT20", u: "https://magnit.ru" },
+            { n: "Перекрёсток", c: "grocery", cn: "Продукты", cl: "#008a3e", d: "Скидка 400 ₽ на заказ от 1600 ₽", k: "PEREK400", u: "https://perekrestok.ru" },
+            { n: "Лента Онлайн", c: "grocery", cn: "Продукты", cl: "#003c96", d: "Скидка 25% на первые три заказа", k: "LENTA25", u: "https://lenta.com" },
+            { n: "Ашан Доставка", c: "grocery", cn: "Продукты", cl: "#e2001a", d: "Скидка 300 ₽ при покупке от 1500 ₽", k: "AUCHAN300", u: "https://auchan.ru" },
+            { n: "Ozon fresh", c: "grocery", cn: "Продукты", cl: "#005bff", d: "300 баллов на свежие продукты", k: "FRESH300", u: "https://ozon.ru" },
+            { n: "METRO", c: "grocery", cn: "Продукты", cl: "#002d72", d: "Скидка 20% на первые два заказа", k: "METRO20", u: "https://metro-cc.ru" },
+            { n: "Глобус Онлайн", c: "grocery", cn: "Продукты", cl: "#f37021", d: "Скидка 500 ₽ на заказ от 2500 ₽", k: "GLOBUS500", u: "https://globus.ru" },
+            { n: "Азбука Вкуса", c: "grocery", cn: "Продукты", cl: "#1b4332", d: "Скидка 500 ₽ на первый заказ", k: "AZBUKA500", u: "https://av.ru" },
+            { n: "Дикси", c: "grocery", cn: "Продукты", cl: "#ff6b00", d: "Скидка 15% на экспресс-доставку", k: "DIXY15", u: "https://dixy.ru" },
+            { n: "Яндекс Еда", c: "fastfood", cn: "Фастфуд", cl: "#fc3f1d", d: "Скидка 400 ₽ на первый заказ", k: "EDA400", u: "https://yandex.ru" },
+            { n: "Ростикс", c: "fastfood", cn: "Фастфуд", cl: "#e4002b", d: "Скидка 20% на баскеты и комбо", k: "ROSTICS20", u: "https://rostics.ru" },
+            { n: "Вкусно — и точка", c: "fastfood", cn: "Фастфуд", cl: "#ff7900", d: "Скидка 15% на первый заказ", k: "VKUSNO15", u: "https://vkusnoitochka.ru" },
+            { n: "Бургер Кинг", c: "fastfood", cn: "Фастфуд", cl: "#d62300", d: "Скидка 300 ₽ при заказе от 1000 ₽", k: "KING300", u: "https://burgerkingrus.ru" },
+            { n: "Black Star Burger", c: "fastfood", cn: "Фастфуд", cl: "#111111", d: "Скидка 20% на бургеры онлайн", k: "BSB20", u: "https://blackstarburger.ru" },
+            { n: "FARШ", c: "fastfood", cn: "Фастфуд", cl: "#333333", d: "Картофель фри в подарок к заказу", k: "FARSH2026", u: "https://farshburger.ru" },
+            { n: "Subway", c: "fastfood", cn: "Фастфуд", cl: "#008c15", d: "Второй саб со скидкой 50%", k: "SUB50", u: "https://subway.ru" },
+            { n: "Чиббис", c: "fastfood", cn: "Фастфуд", cl: "#ff5722", d: "600 бонусных баллов на еду", k: "CHIBBIS600", u: "https://chibbis.ru" },
+            { n: "Бургер Heroes", c: "fastfood", cn: "Фастфуд", cl: "#b5179e", d: "Скидка 15% на авторские бургеры", k: "HEROES15", u: "https://burgerheroes.ru" },
+            { n: "Крошка Картошка", c: "fastfood", cn: "Фастфуд", cl: "#2d6a4f", d: "Скидка 200 ₽ на заказ от 800 ₽", k: "KROSHKA200", u: "https://kartoshka.com" },
+            { n: "Теремок", c: "cafe", cn: "Кафе", cl: "#d00000", d: "Скидка 15% на блины и обеды", k: "TEREM15", u: "https://teremok.ru" },
+            { n: "Шоколадница", c: "cafe", cn: "Кафе", cl: "#5c3a21", d: "Десерт в подарок при заказе кофе", k: "SHOKO2026", u: "https://shoko.ru" },
+            { n: "Кофемания", c: "cafe", cn: "Кафе", cl: "#22223b", d: "Бесплатная доставка блюд", k: "COFFEEMANIA", u: "https://coffeemania.ru" },
+            { n: "Прайм", c: "cafe", cn: "Кафе", cl: "#38b000", d: "Скидка 20% на салаты и роллы", k: "PRIME20", u: "https://prime-star.ru" },
+            { n: "Караваевы", c: "cafe", cn: "Кафе", cl: "#9e2a2b", d: "Скидка 15% на выпечку и торты", k: "KARAVAEV15", u: "https://karavaevi.ru" },
+            { n: "Cinnabon", c: "cafe", cn: "Кафе", cl: "#0077b6", d: "Минибон в подарок к набору", k: "CINNA2026", u: "https://cinnabonrussia.com" }
+        ];
+
+        let curCat = 'all';
+        const grid = document.getElementById('grid');
+
+        function render(list) {
+            grid.replaceChildren();
+            document.getElementById('cnt').innerText = 'Показано: ' + list.length + ' предложений';
+            list.forEach((it, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                const top = document.createElement('div');
+                top.className = 'ctop';
+                const ava = document.createElement('div');
+                ava.className = 'ava';
+                ava.style.background = it.cl;
+                ava.innerText = it.n.charAt(0).toUpperCase();
+                const bdg = document.createElement('span');
+                bdg.className = 'bdg';
+                bdg.innerText = it.cn;
+                top.append(ava, bdg);
+                const h3 = document.createElement('h3');
+                h3.innerText = it.n;
+                const p = document.createElement('p');
+                p.innerText = it.d;
+                const pbox = document.createElement('div');
+                pbox.className = 'pbox';
+                pbox.id = 'c' + idx;
+                pbox.innerText = it.k;
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.innerText = 'Скопировать и перейти';
+                btn.onclick = () => copyGo('c' + idx, it.u, btn);
+                card.append(top, h3, p, pbox, btn);
+                grid.appendChild(card);
+            });
+        }
+
+        function setCat(c, el) {
+            curCat = c;
+            document.querySelectorAll('.cbtn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            filter();
+        }
+
+        function filter() {
+            const q = document.getElementById('q').value.toLowerCase();
+            render(data.filter(it => (curCat === 'all' || it.c === curCat) && (it.n.toLowerCase().includes(q) || it.d.toLowerCase().includes(q))));
+        }
+
+        function copyGo(id, url, btn) {
+            navigator.clipboard.writeText(document.getElementById(id).innerText);
+            const old = btn.innerText;
+            btn.innerText = '✅ Скопировано!';
+            btn.style.background = '#16a34a';
+            setTimeout(() => { window.open(url, '_blank'); btn.innerText = old; btn.style.background = ''; }, 700);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            document.getElementById('tbtn').innerText = document.body.classList.contains('dark') ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+        }
+
+        render(data);
+    </script>
+</body>
+</html>
