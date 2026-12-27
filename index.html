@@ -5,7 +5,6 @@
     <meta name="yandex-verification" content="6b9710c75c410a22" />
     <meta name="mitgo-verification" content="af0c2af5-086d-402b-a854-6671584779bd" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="mitgo-verification" content="ВСТАВЬ_СВОЙ_КОД_ADMITAD">
     <title>FOODHUB — 8 лучших акций и промокодов на доставку еды</title>
     <style>
         :root { --bg: #f4f6f9; --card: #fff; --text: #18181b; --sub: #6b7280; --brd: #e5e7eb; --pbg: #f3f4f6; --acc: #ff5500; }
@@ -19,6 +18,8 @@
         .sub { color: #d1d5db; font-size: 15px; margin-bottom: 22px; }
         .search { width: 100%; max-width: 540px; padding: 15px 18px; font-size: 16px; border: none; border-radius: 12px; outline: none; }
         .wrap { max-width: 1160px; margin: 20px auto 40px; padding: 0 20px; }
+        .howto { background: var(--card); border: 1px solid var(--brd); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; font-size: 14px; line-height: 1.5; color: var(--text); }
+        .howto b { color: var(--acc); }
         .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
         .cbtn { background: var(--card); border: 1px solid var(--brd); padding: 10px 16px; border-radius: 22px; font-weight: bold; color: var(--text); cursor: pointer; }
         .cbtn.active { background: var(--acc); color: #fff; border-color: var(--acc); }
@@ -48,6 +49,10 @@
         <input type="text" class="search" id="q" placeholder="🔍 Найти ресторан или магазин..." onkeyup="filter()">
     </header>
     <div class="wrap">
+        <div class="howto">
+            <b>💡 Как это работает:</b> нажми <b>«Скопировать и перейти»</b> → оформи заказ в магазине →
+            <b>вставь промокод в корзине</b> → оплати. Скидка применится автоматически.
+        </div>
         <div class="cats">
             <button class="cbtn active" onclick="setCat('all', this)">🔥 Все (8)</button>
             <button class="cbtn" onclick="setCat('pizza', this)">🍕 Пицца</button>
@@ -78,8 +83,8 @@
             { n: "Сушишоп", c: "sushi", cn: "Суши", cl: "#fb8500", d: "Сеты роллов и суши с бесплатной доставкой (только СПб и ЛО)", k: "АКЦИЯ", u: "https://ewwhk.com/g/jeb0r27ces2b2db5951f68c261a740/?i=3&erid=2bL9aMPo2e49hMef4pfyeVwR7e" },
             { n: "Алёнка", c: "grocery", cn: "Сладости", cl: "#d90429", d: "Скидка 30% на товары без скидок", k: "admitad", u: "https://dhwnh.com/g/hzssb78yxy2b2db5951f45305aaa81/?erid=MvGzQC98w3Z1gMq1mT4xGRar" },
             { n: "Важная Рыба", c: "sushi", cn: "Суши", cl: "#e63946", d: "Ролл Калифорния в подарок при заказе от 3999р", k: "ADMSTART", u: "https://dorinebeaumont.com/g/lqb6l7197z2b2db5951f94cf89477e/?erid=2bL9aMPo2e49hMef4peVndVUPr" },
-        ]
-            let curCat = 'all'
+        ];
+        let curCat = 'all'
         const grid = document.getElementById('grid');
 
         function render(list) {
@@ -143,11 +148,9 @@
 
         render(data);
     </script>
-
     <footer style="text-align: center; color: #888; font-size: 13px; padding: 25px 15px;">
         © 2026 FOODHUB — Все актуальные акции и промокоды на доставку еды и продуктов.<br>
         <small>Реклама. Информация об акциях, скидках и промокодах носит справочный характер и не является публичной офертой.</small>
     </footer>
-
 </body>
 </html>
