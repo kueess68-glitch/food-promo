@@ -5,7 +5,7 @@
     <meta name="yandex-verification" content="6b9710c75c410a22" />
     <meta name="mitgo-verification" content="af0c2af5-086d-402b-a854-6671584779bd" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOODHUB — 8 лучших акций и промокодов на доставку еды</title>
+    <title>PROMOHUB — все промокоды и скидки в одном месте</title>
     <style>
         :root { --bg: #f4f6f9; --card: #fff; --text: #18181b; --sub: #6b7280; --brd: #e5e7eb; --pbg: #f3f4f6; --acc: #ff5500; }
         body.dark { --bg: #0f1115; --card: #181b21; --text: #f3f4f6; --sub: #9ca3af; --brd: #2a2e37; --pbg: #22262e; }
@@ -44,9 +44,9 @@
 <body>
     <header>
         <button class="theme-btn" id="tbtn" onclick="toggleTheme()">🌙 Тёмная тема</button>
-        <div class="logo">FOOD<span>HUB</span></div>
-        <div class="sub">8 проверенных сервисов доставки еды и продуктов со скидками</div>
-        <input type="text" class="search" id="q" placeholder="🔍 Найти ресторан или магазин..." onkeyup="filter()">
+        <div class="logo">PROMO<span>HUB</span></div>
+        <div class="sub">Все промокоды и скидки в одном месте</div>
+        <input type="text" class="search" id="q" placeholder="🔍 Найти магазин или акцию..." onkeyup="filter()">
     </header>
     <div class="wrap">
         <div class="howto">
@@ -54,11 +54,13 @@
             <b>вставь промокод в корзине</b> → оплати. Скидка применится автоматически.
         </div>
         <div class="cats">
-            <button class="cbtn active" onclick="setCat('all', this)">🔥 Все (8)</button>
-            <button class="cbtn" onclick="setCat('pizza', this)">🍕 Пицца</button>
-            <button class="cbtn" onclick="setCat('sushi', this)">🍣 Суши</button>
-            <button class="cbtn" onclick="setCat('grocery', this)">🛒 Продукты</button>
-            <button class="cbtn" onclick="setCat('fastfood', this)">🍔 Готовая еда</button>
+            <button class="cbtn active" onclick="setCat('all', this)">🔥 Все (15)</button>
+            <button class="cbtn" onclick="setCat('food', this)">🍕 Еда</button>
+            <button class="cbtn" onclick="setCat('fitness', this)">💪 Фитнес</button>
+            <button class="cbtn" onclick="setCat('market', this)">🛒 Маркетплейсы</button>
+            <button class="cbtn" onclick="setCat('health', this)">💊 Здоровье</button>
+            <button class="cbtn" onclick="setCat('drinks', this)">🥤 Напитки</button>
+            <button class="cbtn" onclick="setCat('sweets', this)">🍫 Шоколад</button>
         </div>
         <div class="hot">
             <div>
@@ -70,19 +72,26 @@
                 <button class="hbtn" onclick="copyGo('hcode', 'https://rthsu.com/g/30o5vsx0bi2b2db5951f414eca7795/?i=3&erid=2bL9aMPo2e49hMef4rrUepvhzG', this)">Перейти к скидкам</button>
             </div>
         </div>
-        <div class="cnt" id="cnt">Показано: 8</div>
+        <div class="cnt" id="cnt">Показано: 15</div>
         <div class="grid" id="grid"></div>
     </div>
     <script>
         const data = [
-            { n: "Ашан", c: "grocery", cn: "Продукты", cl: "#e2001a", d: "Скидка 20% на первый заказ от 4000 рублей", k: "ADMM20", u: "https://rthsu.com/g/g1f8w0wsou2b2db5951f414eca7795/?erid=2bL9aMPo2e49hMef4rrTkXfiWn" },
-            { n: "FoodBand_RU", c: "pizza", cn: "Пицца", cl: "#ff6900", d: "Килограмм роллов за 1 290 ₽", k: "admikg", u: "https://ntzgd.com/g/pcft8fltdg2b2db5951fccfd4974ae/?erid=2bL9aMPo2e49hMef4rrTkTCkgQ" },
-            { n: "Sushi Master", c: "sushi", cn: "Суши", cl: "#d90429", d: "Популярный ролл в подарок за самовывоз", k: "ЗАБЕРУКАЛИФА", u: "https://dkfrh.com/g/aw6ge7qpsf2b2db5951faaf3a7e464/?erid=MvGzQC98w3Z1gMq1nw9tDgH9" },
-            { n: "Domino Pizza", c: "pizza", cn: "Пицца", cl: "#006491", d: "Скидка 20% при заказе от 1890 ₽ (Москва и МО)", k: "ADMITAD300", u: "https://kjuzv.com/g/b6bacbcqv72b2db5951fe318436f52/?erid=2bL9aMPo2e49hMef4pgyQk9mYq" },
-            { n: "justfood", c: "fastfood", cn: "Рационы", cl: "#18181b", d: "Скидка 26% на первый заказ рационов питания (Москва и +25 км от МКАД)", k: "bonus2000", u: "https://zallj.com/g/qj9ejaayul2b2db5951f2c0087287e/?i=3&erid=2bL9aMPo2e49hMef4rqyYZpaDY" },
-            { n: "Сушишоп", c: "sushi", cn: "Суши", cl: "#fb8500", d: "Сеты роллов и суши с бесплатной доставкой (только СПб и ЛО)", k: "АКЦИЯ", u: "https://ewwhk.com/g/jeb0r27ces2b2db5951f68c261a740/?i=3&erid=2bL9aMPo2e49hMef4pfyeVwR7e" },
-            { n: "Алёнка", c: "grocery", cn: "Сладости", cl: "#d90429", d: "Скидка 30% на товары без скидок", k: "admitad", u: "https://dhwnh.com/g/hzssb78yxy2b2db5951f45305aaa81/?erid=MvGzQC98w3Z1gMq1mT4xGRar" },
-            { n: "Важная Рыба", c: "sushi", cn: "Суши", cl: "#e63946", d: "Ролл Калифорния в подарок при заказе от 3999р", k: "ADMSTART", u: "https://dorinebeaumont.com/g/lqb6l7197z2b2db5951f94cf89477e/?erid=2bL9aMPo2e49hMef4peVndVUPr" },
+            { n: "Ашан", c: "food", cn: "Продукты", cl: "#e2001a", d: "Скидка 20% на первый заказ от 4000 рублей", k: "ADMM20", u: "https://rthsu.com/g/g1f8w0wsou2b2db5951f414eca7795/?erid=2bL9aMPo2e49hMef4rrTkXfiWn" },
+            { n: "FoodBand_RU", c: "food", cn: "Пицца", cl: "#ff6900", d: "Килограмм роллов за 1 290 ₽", k: "admikg", u: "https://ntzgd.com/g/pcft8fltdg2b2db5951fccfd4974ae/?erid=2bL9aMPo2e49hMef4rrTkTCkgQ" },
+            { n: "Sushi Master", c: "food", cn: "Суши", cl: "#d90429", d: "Популярный ролл в подарок за самовывоз", k: "ЗАБЕРУКАЛИФА", u: "https://dkfrh.com/g/aw6ge7qpsf2b2db5951faaf3a7e464/?erid=MvGzQC98w3Z1gMq1nw9tDgH9" },
+            { n: "Domino Pizza", c: "food", cn: "Пицца", cl: "#006491", d: "Скидка 20% при заказе от 1890 ₽ (Москва и МО)", k: "ADMITAD300", u: "https://kjuzv.com/g/b6bacbcqv72b2db5951fe318436f52/?erid=2bL9aMPo2e49hMef4pgyQk9mYq" },
+            { n: "justfood", c: "food", cn: "Рационы", cl: "#18181b", d: "Скидка 26% на первый заказ рационов (Москва и +25 км)", k: "bonus2000", u: "https://zallj.com/g/qj9ejaayul2b2db5951f2c0087287e/?i=3&erid=2bL9aMPo2e49hMef4rqyYZpaDY" },
+            { n: "Сушишоп", c: "food", cn: "Суши", cl: "#fb8500", d: "Сеты роллов и суши с бесплатной доставкой (СПб и ЛО)", k: "АКЦИЯ", u: "https://ewwhk.com/g/jeb0r27ces2b2db5951f68c261a740/?i=3&erid=2bL9aMPo2e49hMef4pfyeVwR7e" },
+            { n: "Важная Рыба", c: "food", cn: "Суши", cl: "#e63946", d: "Ролл Калифорния в подарок от 3999 ₽", k: "ADMSTART", u: "https://dorinebeaumont.com/g/lqb6l7197z2b2db5951f94cf89477e/?erid=2bL9aMPo2e49hMef4peVndVUPr" },
+            { n: "Пироги №1", c: "food", cn: "Пироги", cl: "#8b4513", d: "Пирог в подарок в день рождения!", k: "АКЦИЯ", u: "https://dorinebeaumont.com/g/3mg2g1fv802b2db5951fbaa9cb51a6/?i=3&erid=2bL9aMPo2e49hMef4pfUmDtxa7" },
+            { n: "Ollis", c: "food", cn: "Пицца", cl: "#e63946", d: "-10% по промокоду на набор трио", k: "ПИЦЦАТРИ3", u: "https://axavl.com/g/dfz9ewub582b2db5951f0e5fbe337b/?i=3&erid=2bL9aMPo2e49hMef4rrUYQppvm" },
+            { n: "BeFit", c: "fitness", cn: "Фитнес", cl: "#00a651", d: "Скидка -15% на специальные подготовительные подготовительные рационы Energy и Energy Max!", k: "ADMSPORT", u: "https://uuwgc.com/g/p0g2zgy1a62b2db5951ffcd3300043/?i=3&erid=2bL9aMPo2e49hMef4rqyD1eMqy" },
+            { n: "Польза", c: "health", cn: "Здоровье", cl: "#00b4d8", d: "Скидка 10% на второй набор при заказе 2 наборов на 1 адрес", k: "АКЦИЯ", u: "https://tywhh.com/g/wt9czweg4x2b2db5951fb6fd49dbd9/?i=3&erid=2bL9aMPo2e49hMef4pfV71R3e8" },
+            { n: "Nespresso", c: "drinks", cn: "Напитки", cl: "#000000", d: "Бесплатная доставка заказов в пункт самовывоза.", k: "АКЦИЯ", u: "https://axavl.com/g/gn4hyrsx9t2b2db5951f53117c683b/?i=3&erid=2bL9aMPo2e49hMef4phyxu2Zbv" },
+            { n: "Hvalwaters OLD", c: "drinks", cn: "Напитки", cl: "#2a9d8f", d: "Получайте воду дешевле или вообще бесплатно! Бонусная программа", k: "АКЦИЯ", u: "https://xmknb.com/g/istf8vajay2b2db5951f00dcac28d3/?i=3&erid=2bL9aMPo2e49hMef4pgUkgcbe8" },
+            { n: "Алёнка", c: "sweets", cn: "Шоколад", cl: "#d90429", d: "Скидка 30% на товары без скидок", k: "admitad", u: "https://dhwnh.com/g/hzssb78yxy2b2db5951f45305aaa81/?erid=MvGzQC98w3Z1gMq1mT4xGRar" },
+            { n: "AliExpress", c: "market", cn: "Маркетплейс", cl: "#ff0000", d: "Скидки на товары из Китая", k: "АКЦИЯ", u: "https://ali.click/43vrv19?gc=vv3q4oey1v2b2db5951fb6d1781017&erid=2bL9aMPo2e49hMef4pdzo6JkYp" }
         ];
         let curCat = 'all'
         const grid = document.getElementById('grid');
@@ -149,7 +158,7 @@
         render(data);
     </script>
     <footer style="text-align: center; color: #888; font-size: 13px; padding: 25px 15px;">
-        © 2026 FOODHUB — Все актуальные акции и промокоды на доставку еды и продуктов.<br>
+        © 2026 PROMOHUB — Все промокоды и скидки в одном месте.<br>
         <small>Реклама. Информация об акциях, скидках и промокодах носит справочный характер и не является публичной офертой.</small>
     </footer>
 </body>
