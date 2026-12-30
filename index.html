@@ -7,47 +7,168 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PROMOHUB — все промокоды и скидки в одном месте</title>
     <style>
-        :root { --bg: #f4f6f9; --card: #fff; --text: #18181b; --sub: #6b7280; --brd: #e5e7eb; --pbg: #f3f4f6; --acc: #ff5500; }
-        body.dark { --bg: #0f1115; --card: #181b21; --text: #f3f4f6; --sub: #9ca3af; --brd: #2a2e37; --pbg: #22262e; }
-        * { box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: 0.3s; }
-        header { background: #18181b; color: #fff; padding: 35px 20px 45px; text-align: center; position: relative; }
-        .theme-btn { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.15); border: none; color: #fff; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; }
-        .logo { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
-        .logo span { color: var(--acc); }
-        .sub { color: #d1d5db; font-size: 15px; margin-bottom: 22px; }
-        .search { width: 100%; max-width: 540px; padding: 15px 18px; font-size: 16px; border: none; border-radius: 12px; outline: none; }
-        .wrap { max-width: 1160px; margin: 20px auto 40px; padding: 0 20px; }
-        .howto { background: var(--card); border: 1px solid var(--brd); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; font-size: 14px; line-height: 1.5; color: var(--text); }
-        .howto b { color: var(--acc); }
-        .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
-        .cbtn { background: var(--card); border: 1px solid var(--brd); padding: 10px 16px; border-radius: 22px; font-weight: bold; color: var(--text); cursor: pointer; }
-        .cbtn.active { background: var(--acc); color: #fff; border-color: var(--acc); }
-        .hot { background: linear-gradient(135deg, #ff5500, #ff2a5f); color: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
-        .hot h2 { margin: 0 0 5px; font-size: 20px; }
-        .hot p { margin: 0; font-size: 14px; }
-        .hact { display: flex; align-items: center; gap: 10px; }
-        .hcode { background: rgba(0,0,0,0.25); padding: 9px 14px; border-radius: 8px; font-weight: bold; border: 1px dashed #fff; }
-        .hbtn { background: #fff; color: #ff5500; border: none; padding: 11px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-        .cnt { text-align: center; color: var(--sub); font-size: 14px; margin-bottom: 18px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-        .card { background: var(--card); border: 1px solid var(--brd); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-        .ctop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-        .ava { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; font-size: 18px; }
-        .bdg { background: rgba(255,85,0,0.12); color: var(--acc); font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 8px; }
-        .card h3 { margin: 0 0 8px; font-size: 19px; }
-        .card p { color: var(--sub); font-size: 13px; margin: 0 0 15px; line-height: 1.4; }
-        .pbox { background: var(--pbg); padding: 9px; border-radius: 8px; font-weight: bold; margin-bottom: 10px; border: 1px dashed var(--sub); text-align: center; }
-        .btn { background: var(--acc); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+        :root{
+            --bg:#070a12; --bg2:#0c101c;
+            --glass:rgba(255,255,255,.045);
+            --glass2:rgba(255,255,255,.08);
+            --brd:rgba(255,255,255,.09);
+            --text:#eef2f8; --sub:#8b95a7;
+            --acc:#ff6a00; --acc2:#00e0c0;
+            --pbg:rgba(255,255,255,.05);
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+            background:
+                radial-gradient(1100px 700px at 88% -12%, rgba(255,106,0,.20), transparent 62%),
+                radial-gradient(900px 700px at -8% 42%, rgba(0,224,192,.14), transparent 60%),
+                radial-gradient(800px 600px at 50% 120%, rgba(120,80,255,.16), transparent 65%),
+                linear-gradient(165deg,#070a12 0%,#0c101c 55%,#070a12 100%);
+            background-attachment:fixed;
+            color:var(--text);
+            min-height:100vh;
+            line-height:1.45;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        body::before{
+            content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+        }
+        header{position:relative;text-align:center;padding:72px 20px 56px;z-index:1}
+        .logo{
+            font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:-2.5px;
+            background:linear-gradient(95deg,#fff 0%,#ffb374 45%,#ff6a00 70%,#00e0c0 100%);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+            filter:drop-shadow(0 8px 30px rgba(255,106,0,.25));
+            animation:logoIn .9s cubic-bezier(.2,.8,.2,1) both;
+        }
+        @keyframes logoIn{from{opacity:0;transform:translateY(-18px) scale(.96)}to{opacity:1;transform:none}}
+        .sub{color:var(--sub);font-size:16px;margin-top:6px;letter-spacing:.2px;animation:fadeUp .9s .15s cubic-bezier(.2,.8,.2,1) both}
+        .search-wrap{max-width:600px;margin:34px auto 0;position:relative;animation:fadeUp .9s .25s cubic-bezier(.2,.8,.2,1) both}
+        .search{
+            width:100%;padding:17px 22px 17px 54px;font-size:16px;font-family:inherit;
+            border:1px solid var(--brd);border-radius:18px;background:var(--glass);color:var(--text);
+            outline:none;backdrop-filter:blur(14px);transition:.3s cubic-bezier(.2,.8,.2,1);
+        }
+        .search::placeholder{color:#6b7688}
+        .search:focus{border-color:var(--acc);background:var(--glass2);box-shadow:0 0 0 5px rgba(255,106,0,.14),0 18px 44px rgba(0,0,0,.35)}
+        .search-wrap .ico{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.55;pointer-events:none}
+        .wrap{max-width:1220px;margin:0 auto;padding:0 22px 70px;position:relative;z-index:1}
+        .howto{
+            background:var(--glass);border:1px solid var(--brd);border-radius:18px;
+            padding:16px 22px;margin-bottom:26px;font-size:14px;line-height:1.6;color:var(--sub);
+            backdrop-filter:blur(14px);animation:fadeUp .8s .32s both;
+        }
+        .howto b{color:var(--acc)}
+        .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;animation:fadeUp .8s .38s both}
+        .cbtn{
+            background:var(--glass);border:1px solid var(--brd);padding:10px 18px;border-radius:24px;
+            font-weight:600;font-size:14px;font-family:inherit;color:var(--text);cursor:pointer;
+            transition:.28s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(10px);
+        }
+        .cbtn:hover{background:var(--glass2);transform:translateY(-2px);border-color:rgba(255,106,0,.35)}
+        .cbtn.active{background:linear-gradient(135deg,#ff6a00,#ff2a5f);border-color:transparent;color:#fff;box-shadow:0 8px 26px rgba(255,106,0,.4)}
+        .hot{
+            background:linear-gradient(135deg,rgba(255,106,0,.95),rgba(255,42,95,.92));
+            border-radius:22px;padding:24px 28px;margin-bottom:30px;
+            display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+            box-shadow:0 18px 50px rgba(255,106,0,.28);position:relative;overflow:hidden;
+            animation:fadeUp .8s .44s both;
+        }
+        .hot::after{content:'';position:absolute;inset:0;background:radial-gradient(600px 200px at 100% 0%,rgba(255,255,255,.22),transparent 60%);pointer-events:none}
+        .hot h2{margin-bottom:6px;font-size:21px;font-weight:800}
+        .hot p{font-size:14px;color:rgba(255,255,255,.88)}
+        .hact{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+        .hcode{background:rgba(0,0,0,.3);padding:10px 16px;border-radius:12px;font-weight:800;border:1px dashed rgba(255,255,255,.6);letter-spacing:.5px;font-size:15px}
+        .hbtn{background:#fff;color:#ff5500;border:none;padding:12px 20px;border-radius:12px;font-weight:800;font-family:inherit;font-size:14px;cursor:pointer;transition:.25s}
+        .hbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+        .cnt{text-align:center;color:var(--sub);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:22px;animation:fadeUp .8s .5s both}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px}
+        .card{
+            background:var(--glass);border:1px solid var(--brd);border-radius:20px;padding:20px;
+            display:flex;flex-direction:column;justify-content:space-between;
+            backdrop-filter:blur(14px);transition:.35s cubic-bezier(.2,.8,.2,1);
+            position:relative;overflow:hidden;animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both;
+        }
+        @keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+        .card::before{
+            content:'';position:absolute;top:0;left:0;right:0;height:2px;
+            background:linear-gradient(90deg,transparent,rgba(255,106,0,.8),rgba(0,224,192,.8),transparent);
+            opacity:0;transition:.35s;
+        }
+        .card:hover{background:var(--glass2);border-color:rgba(255,106,0,.4);transform:translateY(-6px);box-shadow:0 22px 54px rgba(0,0,0,.45),0 0 0 1px rgba(255,106,0,.15)}
+        .card:hover::before{opacity:1}
+        .ctop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+        .ava{
+            width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+            font-weight:900;color:#fff;font-size:20px;
+            box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);
+        }
+        .bdg{background:rgba(255,106,0,.14);color:var(--acc);font-size:10.5px;font-weight:800;padding:5px 11px;border-radius:10px;text-transform:uppercase;letter-spacing:.7px;border:1px solid rgba(255,106,0,.25)}
+        .card h3{font-size:19px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+        .card p{color:var(--sub);font-size:13.5px;margin-bottom:16px;line-height:1.5}
+        .pbox{background:var(--pbg);border:1px dashed rgba(255,255,255,.16);border-radius:12px;padding:11px;margin-bottom:13px;font-weight:800;text-align:center;font-size:14px;letter-spacing:.6px}
+        .btn{background:linear-gradient(135deg,#ff6a00,#ff2a5f);color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;width:100%;transition:.28s;box-shadow:0 8px 22px rgba(255,106,0,.28)}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,106,0,.45)}
+        .btn:active{transform:translateY(0)}
+        #visit-banner{
+            max-width:1220px;margin:18px auto;padding:16px 22px;border-radius:16px;
+            background:linear-gradient(135deg,rgba(0,224,192,.92),rgba(0,150,255,.9));
+            color:#fff;font-weight:700;text-align:center;font-size:16px;display:none;
+            box-shadow:0 14px 36px rgba(0,224,192,.3);backdrop-filter:blur(10px);
+        }
+        #visit-counter{
+            max-width:1220px;margin:18px auto;padding:12px 22px;border-radius:16px;
+            background:var(--glass);border:1px solid var(--brd);text-align:center;font-size:15px;
+            color:var(--text);backdrop-filter:blur(14px);
+        }
+        #visit-counter b{color:var(--acc2);font-size:19px;font-weight:800}
+        footer{text-align:center;color:var(--sub);font-size:13px;padding:34px 22px;border-top:1px solid var(--brd);position:relative;z-index:1}
+        footer small{opacity:.65}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+        @media(max-width:640px){
+            header{padding:48px 16px 36px}
+            .hot{flex-direction:column;align-items:flex-start;padding:20px}
+            .hact{width:100%;justify-content:space-between}
+            .grid{grid-template-columns:1fr}
+            .wrap{padding:0 16px 50px}
+        }
+        @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+        /* ===== ДОПОЛНЕНИЯ ===== */
+        .top-btn{
+            position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border-radius:50%;
+            background:linear-gradient(135deg,#ff6a00,#ff2a5f);color:#fff;border:none;font-size:20px;cursor:pointer;
+            box-shadow:0 10px 30px rgba(255,106,0,.45);opacity:0;pointer-events:none;transition:.3s;
+        }
+        .top-btn.show{opacity:1;pointer-events:auto}
+        .top-btn:hover{transform:translateY(-3px)}
+        .new-badge{
+            position:absolute;top:14px;right:14px;background:linear-gradient(135deg,#00e0c0,#0096ff);
+            color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;
+            letter-spacing:.5px;text-transform:uppercase;
+        }
+        .filter-toggle{display:flex;justify-content:center;margin:-12px 0 22px}
+        .filter-toggle button{
+            background:var(--glass);border:1px solid var(--brd);padding:8px 16px;border-radius:20px;
+            color:var(--sub);font-size:13px;font-weight:600;cursor:pointer;transition:.25s;
+        }
+        .filter-toggle button.active{background:rgba(0,224,192,.15);color:var(--acc2);border-color:rgba(0,224,192,.4)}
     </style>
 </head>
 <body>
     <header>
-        <button class="theme-btn" id="tbtn" onclick="toggleTheme()">🌙 Тёмная тема</button>
-        <div class="logo">PROMO<span>HUB</span></div>
+        <div class="logo">PROMOHUB</div>
         <div class="sub">Все промокоды и скидки в одном месте</div>
-        <input type="text" class="search" id="q" placeholder="🔍 Найти магазин или акцию..." onkeyup="filter()">
+        <div class="search-wrap">
+            <span class="ico">🔍</span>
+            <input type="text" class="search" id="q" placeholder="Найти магазин или акцию..." onkeyup="filter()">
+        </div>
     </header>
+    <div id="visit-banner"></div>
+    <div id="visit-counter">👥 На сайте уже <b id="visit-count">...</b> человек</div>
     <div class="wrap">
         <div class="howto">
             <b>💡 Как это работает:</b> нажми <b>«Скопировать и перейти»</b> → оформи заказ в магазине →
@@ -62,19 +183,27 @@
             <button class="cbtn" onclick="setCat('drinks', this)">🥤 Напитки</button>
             <button class="cbtn" onclick="setCat('sweets', this)">🍫 Шоколад</button>
         </div>
+        <div class="filter-toggle">
+            <button id="promoFilter" onclick="togglePromoFilter()">Только с промокодом</button>
+        </div>
         <div class="hot">
             <div>
-                <h2>⚡ Выбор недели: Ашан - Доставка бесплатно от 5 500 ₽</h2>
-                <p>Скидка 20% на первый заказ от 4000 рублей</p>
+                <h2>⚡ Выбор недели: Ашан</h2>
+                <p>Скидка 20% на первый заказ от 4000 ₽</p>
             </div>
             <div class="hact">
                 <div class="hcode" id="hcode">ADMM20</div>
                 <button class="hbtn" onclick="copyGo('hcode', 'https://rthsu.com/g/30o5vsx0bi2b2db5951f414eca7795/?i=3&erid=2bL9aMPo2e49hMef4rrUepvhzG', this)">Перейти к скидкам</button>
             </div>
         </div>
-        <div class="cnt" id="cnt">Показано: 15</div>
+        <div class="cnt" id="cnt">Показано: 15 предложений</div>
         <div class="grid" id="grid"></div>
     </div>
+    <button class="top-btn" id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <footer>
+        © 2026 PROMOHUB — Все промокоды и скидки в одном месте.<br>
+        <small>Реклама. Информация об акциях, скидках и промокодах носит справочный характер и не является публичной офертой.</small>
+    </footer>
     <script>
         const data = [
             { n: "Ашан", c: "food", cn: "Продукты", cl: "#e2001a", d: "Скидка 20% на первый заказ от 4000 рублей", k: "ADMM20", u: "https://rthsu.com/g/g1f8w0wsou2b2db5951f414eca7795/?erid=2bL9aMPo2e49hMef4rrTkXfiWn" },
@@ -84,17 +213,28 @@
             { n: "justfood", c: "food", cn: "Рационы", cl: "#18181b", d: "Скидка 26% на первый заказ рационов (Москва и +25 км)", k: "bonus2000", u: "https://zallj.com/g/qj9ejaayul2b2db5951f2c0087287e/?i=3&erid=2bL9aMPo2e49hMef4rqyYZpaDY" },
             { n: "Сушишоп", c: "food", cn: "Суши", cl: "#fb8500", d: "Сеты роллов и суши с бесплатной доставкой (СПб и ЛО)", k: "АКЦИЯ", u: "https://ewwhk.com/g/jeb0r27ces2b2db5951f68c261a740/?i=3&erid=2bL9aMPo2e49hMef4pfyeVwR7e" },
             { n: "Важная Рыба", c: "food", cn: "Суши", cl: "#e63946", d: "Ролл Калифорния в подарок от 3999 ₽", k: "ADMSTART", u: "https://dorinebeaumont.com/g/lqb6l7197z2b2db5951f94cf89477e/?erid=2bL9aMPo2e49hMef4peVndVUPr" },
-            { n: "Пироги №1", c: "food", cn: "Пироги", cl: "#8b4513", d: "Пирог в подарок в день рождения!", k: "АКЦИЯ", u: "https://dorinebeaumont.com/g/3mg2g1fv802b2db5951fbaa9cb51a6/?i=3&erid=2bL9aMPo2e49hMef4pfUmDtxa7" },
+            { n: "Пироги №1", c: "food", cn: "Пироги", cl: "#8b4513", d: "Кэшбек 5% на каждую покупку (бонусами)", k: "АКЦИЯ", u: "https://dorinebeaumont.com/g/3mg2g1fv802b2db5951fbaa9cb51a6/?i=3&erid=2bL9aMPo2e49hMef4pfUmDtxa7" },
             { n: "Ollis", c: "food", cn: "Пицца", cl: "#e63946", d: "-10% по промокоду на набор трио", k: "ПИЦЦАТРИ3", u: "https://axavl.com/g/dfz9ewub582b2db5951f0e5fbe337b/?i=3&erid=2bL9aMPo2e49hMef4rrUYQppvm" },
-            { n: "BeFit", c: "fitness", cn: "Фитнес", cl: "#00a651", d: "Скидка -15% на специальные подготовительные подготовительные рационы Energy и Energy Max!", k: "ADMSPORT", u: "https://uuwgc.com/g/p0g2zgy1a62b2db5951ffcd3300043/?i=3&erid=2bL9aMPo2e49hMef4rqyD1eMqy" },
+            { n: "BeFit", c: "fitness", cn: "Фитнес", cl: "#00a651", d: "Скидка -15% на специальные подготовительные рационы Energy и Energy Max!", k: "ADMSPORT", u: "https://uuwgc.com/g/p0g2zgy1a62b2db5951ffcd3300043/?i=3&erid=2bL9aMPo2e49hMef4rqyD1eMqy" },
             { n: "Польза", c: "health", cn: "Здоровье", cl: "#00b4d8", d: "Скидка 10% на второй набор при заказе 2 наборов на 1 адрес", k: "АКЦИЯ", u: "https://tywhh.com/g/wt9czweg4x2b2db5951fb6fd49dbd9/?i=3&erid=2bL9aMPo2e49hMef4pfV71R3e8" },
             { n: "Nespresso", c: "drinks", cn: "Напитки", cl: "#000000", d: "Бесплатная доставка заказов в пункт самовывоза.", k: "АКЦИЯ", u: "https://axavl.com/g/gn4hyrsx9t2b2db5951f53117c683b/?i=3&erid=2bL9aMPo2e49hMef4phyxu2Zbv" },
             { n: "Hvalwaters OLD", c: "drinks", cn: "Напитки", cl: "#2a9d8f", d: "Получайте воду дешевле или вообще бесплатно! Бонусная программа", k: "АКЦИЯ", u: "https://xmknb.com/g/istf8vajay2b2db5951f00dcac28d3/?i=3&erid=2bL9aMPo2e49hMef4pgUkgcbe8" },
-            { n: "Алёнка", c: "sweets", cn: "Шоколад", cl: "#d90429", d: "Скидка 30% на товары без скидок", k: "admitad", u: "https://dhwnh.com/g/hzssb78yxy2b2db5951f45305aaa81/?erid=MvGzQC98w3Z1gMq1mT4xGRar" },
+            { n: "Алёнка", c: "sweets", cn: "Шоколад", cl: "#d90429", d: "Подарок к заказу — конфеты (акция)", k: "АКЦИЯ", u: "https://dhwnh.com/g/9r2htqkc2d2b2db5951f45305aaa81/?i=3&erid=2bL9aMPo2e49hMef4pfV6szmuL" },
             { n: "AliExpress", c: "market", cn: "Маркетплейс", cl: "#ff0000", d: "Скидки на товары из Китая", k: "АКЦИЯ", u: "https://ali.click/43vrv19?gc=vv3q4oey1v2b2db5951fb6d1781017&erid=2bL9aMPo2e49hMef4pdzo6JkYp" }
         ];
-        let curCat = 'all'
+        let curCat = 'all';
+        let promoOnly = false;
         const grid = document.getElementById('grid');
+        const NEW_IDS = ['BeFit','Польза','Ollis','Nespresso','Hvalwaters OLD','AliExpress'];
+
+        // HEX -> RGBA
+        function hexToRgba(hex, a) {
+            const h = hex.replace('#','');
+            const r = parseInt(h.substring(0,2), 16);
+            const g = parseInt(h.substring(2,4), 16);
+            const b = parseInt(h.substring(4,6), 16);
+            return `rgba(${r},${g},${b},${a})`;
+        }
 
         function render(list) {
             grid.replaceChildren();
@@ -102,6 +242,16 @@
             list.forEach((it, idx) => {
                 const card = document.createElement('div');
                 card.className = 'card';
+                card.style.animationDelay = (idx * 0.04) + 's';
+
+                // ===== ЦВЕТНОЙ ФОН В ТОН МАГАЗИНА =====
+                const c = it.cl;
+                card.style.backgroundImage = [
+                    `radial-gradient(420px 220px at 85% 0%, ${hexToRgba(c, 0.18)}, transparent 60%)`,
+                    `radial-gradient(380px 200px at 0% 100%, ${hexToRgba(c, 0.10)}, transparent 60%)`,
+                    `linear-gradient(135deg, ${hexToRgba(c, 0.06)} 0%, transparent 50%)`
+                ].join(', ');
+
                 const top = document.createElement('div');
                 top.className = 'ctop';
                 const ava = document.createElement('div');
@@ -125,6 +275,12 @@
                 btn.innerText = it.k === 'АКЦИЯ' ? 'Перейти к акции' : 'Скопировать и перейти';
                 btn.onclick = () => copyGo('c' + idx, it.u, btn);
                 card.append(top, h3, p, pbox, btn);
+                if (NEW_IDS.includes(it.n)) {
+                    const nb = document.createElement('span');
+                    nb.className = 'new-badge';
+                    nb.innerText = 'Новинка';
+                    card.appendChild(nb);
+                }
                 grid.appendChild(card);
             });
         }
@@ -136,9 +292,19 @@
             filter();
         }
 
+        function togglePromoFilter() {
+            promoOnly = !promoOnly;
+            document.getElementById('promoFilter').classList.toggle('active', promoOnly);
+            filter();
+        }
+
         function filter() {
             const q = document.getElementById('q').value.toLowerCase();
-            render(data.filter(it => (curCat === 'all' || it.c === curCat) && (it.n.toLowerCase().includes(q) || it.d.toLowerCase().includes(q))));
+            render(data.filter(it =>
+                (curCat === 'all' || it.c === curCat) &&
+                (!promoOnly || it.k !== 'АКЦИЯ') &&
+                (it.n.toLowerCase().includes(q) || it.d.toLowerCase().includes(q))
+            ));
         }
 
         function copyGo(id, url, btn) {
@@ -150,16 +316,53 @@
             setTimeout(() => { window.open(url, '_blank'); btn.innerText = old; btn.style.background = ''; }, 600);
         }
 
-        function toggleTheme() {
-            document.body.classList.toggle('dark');
-            document.getElementById('tbtn').innerText = document.body.classList.contains('dark') ? '☀️ Светлая тема' : '🌙 Тёмная тема';
-        }
-
         render(data);
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('topBtn').classList.toggle('show', window.scrollY > 400);
+        });
+
+        // ===== СЧЁТЧИК ПОСЕЩЕНИЙ И ПОЗДРАВЛЕНИЯ (7 ДНЕЙ) =====
+        (async function() {
+            const DAYS = 7;
+            const MILESTONES = [100, 150, 250, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 20000, 50000, 75000, 100000, 200000, 500000, 750000, 1000000, 150000, 2000000, 5000000, 7500000, 10000000, 150000000, 200000000, 300000000, 500000000, 750000000, 1000000000];
+            const KEY_DATE = 'promohub_milestone_date';
+            const KEY_LAST = 'promohub_last_milestone';
+
+            try {
+                const res = await fetch('https://api.counterapi.dev/v1/promohub/visits/up');
+                const json = await res.json();
+                const visits = json.count || 0;
+
+                const countEl = document.getElementById('visit-count');
+                if (countEl) countEl.innerText = visits;
+
+                const lastMilestone = parseInt(localStorage.getItem(KEY_LAST) || '0', 10);
+                const nextMilestone = MILESTONES.find(m => m > lastMilestone && visits >= m);
+
+                if (nextMilestone) {
+                    localStorage.setItem(KEY_LAST, nextMilestone);
+                    localStorage.setItem(KEY_DATE, new Date().toISOString());
+                }
+
+                const banner = document.getElementById('visit-banner');
+                if (banner && visits >= 100) {
+                    const lastDate = localStorage.getItem(KEY_DATE);
+                    const daysSince = lastDate ? Math.floor((Date.now() - new Date(lastDate)) / 86400000) : 0;
+                    const showMilestone = MILESTONES.filter(m => m <= visits).pop() || 100;
+                    banner.style.display = 'block';
+                    banner.innerHTML = `🎉 Ура! Нас уже <b>${visits}</b> человек на сайте!<br><small>Рубеж ${showMilestone} взят ${daysSince === 0 ? 'сегодня' : daysSince + ' дн. назад'}</small>`;
+                }
+
+                // ===== СЮРПРИЗ =====
+                if (visits > 0) {
+                    console.log('%c🎁 Сюрприз!', 'font-size:24px;color:#ff5500;font-weight:700');
+                    console.log('%cСпасибо, что зашёл на PROMOHUB. Ты — часть чего-то большего. 🚀', 'font-size:14px;color:#fff;background:#18181b;padding:8px 12px;border-radius:6px');
+                }
+            } catch (e) {
+                console.warn('Счётчик недоступен:', e);
+            }
+        })();
     </script>
-    <footer style="text-align: center; color: #888; font-size: 13px; padding: 25px 15px;">
-        © 2026 PROMOHUB — Все промокоды и скидки в одном месте.<br>
-        <small>Реклама. Информация об акциях, скидках и промокодах носит справочный характер и не является публичной офертой.</small>
-    </footer>
 </body>
 </html>
