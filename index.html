@@ -5,6 +5,7 @@
     <meta name="yandex-verification" content="6b9710c75c410a22" />
     <meta name="mitgo-verification" content="af0c2af5-086d-402b-a854-6671584779bd" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a12">
     <title>PROMOHUB — все промокоды и скидки в одном месте</title>
     <style>
         :root{
@@ -15,6 +16,9 @@
             --text:#eef2f8; --sub:#8b95a7;
             --acc:#ff6a00; --acc2:#00e0c0;
             --pbg:rgba(255,255,255,.05);
+            --shadow:0 22px 54px rgba(0,0,0,.45);
+            --radius:20px;
+            --tr:.35s cubic-bezier(.2,.8,.2,1);
         }
         *{box-sizing:border-box;margin:0;padding:0}
         html{scroll-behavior:smooth}
@@ -50,7 +54,7 @@
         .search{
             width:100%;padding:17px 22px 17px 54px;font-size:16px;font-family:inherit;
             border:1px solid var(--brd);border-radius:18px;background:var(--glass);color:var(--text);
-            outline:none;backdrop-filter:blur(14px);transition:.3s cubic-bezier(.2,.8,.2,1);
+            outline:none;transition:var(--tr);
         }
         .search::placeholder{color:#6b7688}
         .search:focus{border-color:var(--acc);background:var(--glass2);box-shadow:0 0 0 5px rgba(255,106,0,.14),0 18px 44px rgba(0,0,0,.35)}
@@ -59,14 +63,14 @@
         .howto{
             background:var(--glass);border:1px solid var(--brd);border-radius:18px;
             padding:16px 22px;margin-bottom:26px;font-size:14px;line-height:1.6;color:var(--sub);
-            backdrop-filter:blur(14px);animation:fadeUp .8s .32s both;
+            animation:fadeUp .8s .32s both;
         }
         .howto b{color:var(--acc)}
         .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;animation:fadeUp .8s .38s both}
         .cbtn{
             background:var(--glass);border:1px solid var(--brd);padding:10px 18px;border-radius:24px;
             font-weight:600;font-size:14px;font-family:inherit;color:var(--text);cursor:pointer;
-            transition:.28s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(10px);
+            transition:var(--tr);
         }
         .cbtn:hover{background:var(--glass2);transform:translateY(-2px);border-color:rgba(255,106,0,.35)}
         .cbtn.active{background:linear-gradient(135deg,#ff6a00,#ff2a5f);border-color:transparent;color:#fff;box-shadow:0 8px 26px rgba(255,106,0,.4)}
@@ -87,10 +91,11 @@
         .cnt{text-align:center;color:var(--sub);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:22px;animation:fadeUp .8s .5s both}
         .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px}
         .card{
-            background:var(--glass);border:1px solid var(--brd);border-radius:20px;padding:20px;
+            background:var(--glass);border:1px solid var(--brd);border-radius:var(--radius);padding:20px;
             display:flex;flex-direction:column;justify-content:space-between;
-            backdrop-filter:blur(14px);transition:.35s cubic-bezier(.2,.8,.2,1);
-            position:relative;overflow:hidden;animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both;
+            transition:var(--tr);position:relative;overflow:hidden;
+            animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both;
+            content-visibility:auto;contain-intrinsic-size:300px;
         }
         @keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
         .card::before{
@@ -98,7 +103,7 @@
             background:linear-gradient(90deg,transparent,rgba(255,106,0,.8),rgba(0,224,192,.8),transparent);
             opacity:0;transition:.35s;
         }
-        .card:hover{background:var(--glass2);border-color:rgba(255,106,0,.4);transform:translateY(-6px);box-shadow:0 22px 54px rgba(0,0,0,.45),0 0 0 1px rgba(255,106,0,.15)}
+        .card:hover{background:var(--glass2);border-color:rgba(255,106,0,.4);transform:translateY(-6px);box-shadow:var(--shadow),0 0 0 1px rgba(255,106,0,.15);will-change:transform}
         .card:hover::before{opacity:1}
         .ctop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
         .ava{
@@ -117,12 +122,12 @@
             max-width:1220px;margin:18px auto;padding:16px 22px;border-radius:16px;
             background:linear-gradient(135deg,rgba(0,224,192,.92),rgba(0,150,255,.9));
             color:#fff;font-weight:700;text-align:center;font-size:16px;display:none;
-            box-shadow:0 14px 36px rgba(0,224,192,.3);backdrop-filter:blur(10px);
+            box-shadow:0 14px 36px rgba(0,224,192,.3);
         }
         #visit-counter{
             max-width:1220px;margin:18px auto;padding:12px 22px;border-radius:16px;
             background:var(--glass);border:1px solid var(--brd);text-align:center;font-size:15px;
-            color:var(--text);backdrop-filter:blur(14px);
+            color:var(--text);
         }
         #visit-counter b{color:var(--acc2);font-size:19px;font-weight:800}
         footer{text-align:center;color:var(--sub);font-size:13px;padding:34px 22px;border-top:1px solid var(--brd);position:relative;z-index:1}
@@ -136,8 +141,6 @@
             .wrap{padding:0 16px 50px}
         }
         @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-        /* ===== ДОПОЛНЕНИЯ ===== */
         .top-btn{
             position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border-radius:50%;
             background:linear-gradient(135deg,#ff6a00,#ff2a5f);color:#fff;border:none;font-size:20px;cursor:pointer;
@@ -150,15 +153,26 @@
             color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;
             letter-spacing:.5px;text-transform:uppercase;
         }
-        .filter-toggle{display:flex;justify-content:center;margin:-12px 0 22px}
+        .filter-toggle{display:flex;justify-content:center;margin:-12px 0 22px;gap:10px;flex-wrap:wrap}
         .filter-toggle button{
             background:var(--glass);border:1px solid var(--brd);padding:8px 16px;border-radius:20px;
             color:var(--sub);font-size:13px;font-weight:600;cursor:pointer;transition:.25s;
         }
         .filter-toggle button.active{background:rgba(0,224,192,.15);color:var(--acc2);border-color:rgba(0,224,192,.4)}
+        .sort-wrap{display:flex;justify-content:center;margin:0 0 22px;gap:8px}
+        .sort-wrap select{background:var(--glass);border:1px solid var(--brd);color:var(--text);padding:8px 14px;border-radius:16px;font-family:inherit;font-size:13px}
+
+        /* ===== ЛЁГКИЙ РЕЖИМ ===== */
+        body.lite *{animation:none!important;transition:none!important}
+        body.lite .card{
+            backdrop-filter:none!important;
+            content-visibility:visible!important;
+            will-change:auto!important;
+            background-image:none!important;
+        }
+        body.lite .hot,body.lite .search,body.lite .cbtn{backdrop-filter:none!important}
     </style>
-</head>
-<body>
+</head><body>
     <header>
         <div class="logo">PROMOHUB</div>
         <div class="sub">Все промокоды и скидки в одном месте</div>
@@ -169,6 +183,7 @@
     </header>
     <div id="visit-banner"></div>
     <div id="visit-counter">👥 На сайте уже <b id="visit-count">...</b> человек</div>
+    <div id="click-counter" style="max-width:1220px;margin:8px auto;text-align:center;font-size:13px;color:var(--sub);">👆 Кликов по акциям: <b id="click-count">0</b></div>
     <div class="wrap">
         <div class="howto">
             <b>💡 Как это работает:</b> нажми <b>«Скопировать и перейти»</b> → оформи заказ в магазине →
@@ -183,8 +198,22 @@
             <button class="cbtn" onclick="setCat('drinks', this)">🥤 Напитки</button>
             <button class="cbtn" onclick="setCat('sweets', this)">🍫 Шоколад</button>
         </div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;">
+            <button class="cbtn" onclick="setCat('food', this)">🍕 Еда</button>
+            <button class="cbtn" onclick="setCat('market', this)">🛒 Маркетплейсы</button>
+            <button class="cbtn" onclick="setCat('drinks', this)">🥤 Напитки</button>
+        </div>
         <div class="filter-toggle">
             <button id="promoFilter" onclick="togglePromoFilter()">Только с промокодом</button>
+            <button onclick="randomOffer()">🎲 Случайная акция</button>
+            <button onclick="shareSite()">📤 Поделиться</button>
+        </div>
+        <div class="sort-wrap">
+            <select id="sortSelect" onchange="filter()">
+                <option value="default">Сортировка: по умолчанию</option>
+                <option value="name">По названию</option>
+                <option value="new">Сначала новые</option>
+            </select>
         </div>
         <div class="hot">
             <div>
@@ -196,15 +225,17 @@
                 <button class="hbtn" onclick="copyGo('hcode', 'https://rthsu.com/g/30o5vsx0bi2b2db5951f414eca7795/?i=3&erid=2bL9aMPo2e49hMef4rrUepvhzG', this)">Перейти к скидкам</button>
             </div>
         </div>
+        <div id="dayDeal" style="max-width:1220px;margin:0 auto 20px;padding:14px 18px;border-radius:14px;background:rgba(0,224,192,.1);border:1px solid rgba(0,224,192,.3);text-align:center;font-size:14px;color:#eef2f8;"></div>
         <div class="cnt" id="cnt">Показано: 15 предложений</div>
         <div class="grid" id="grid"></div>
     </div>
     <button class="top-btn" id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
     <footer>
         © 2026 PROMOHUB — Все промокоды и скидки в одном месте.<br>
-        <small>Реклама. Информация об акциях, скидках и промокодах носит справочный характер и не является публичной офертой.</small>
-    </footer>
-    <script>
+        <small>Реклама. Информация об акциях, скидках и промокодах носит справочный характер и не является публичной офертой.</small><br>
+        <button onclick="shareSite()" style="margin-top:10px;background:var(--glass);border:1px solid var(--brd);color:var(--text);padding:8px 14px;border-radius:16px;cursor:pointer;">🔗 Скопировать ссылку</button>
+        <a href="https://vk.com/foodhub_promo" target="_blank" style="color:var(--sub);font-size:12px;margin-left:10px;text-decoration:none;">✉️ Написать нам</a>
+    </footer>    <script>
         const data = [
             { n: "Ашан", c: "food", cn: "Продукты", cl: "#e2001a", d: "Скидка 20% на первый заказ от 4000 рублей", k: "ADMM20", u: "https://rthsu.com/g/g1f8w0wsou2b2db5951f414eca7795/?erid=2bL9aMPo2e49hMef4rrTkXfiWn" },
             { n: "FoodBand_RU", c: "food", cn: "Пицца", cl: "#ff6900", d: "Килограмм роллов за 1 290 ₽", k: "admikg", u: "https://ntzgd.com/g/pcft8fltdg2b2db5951fccfd4974ae/?erid=2bL9aMPo2e49hMef4rrTkTCkgQ" },
@@ -215,7 +246,7 @@
             { n: "Важная Рыба", c: "food", cn: "Суши", cl: "#e63946", d: "Ролл Калифорния в подарок от 3999 ₽", k: "ADMSTART", u: "https://dorinebeaumont.com/g/lqb6l7197z2b2db5951f94cf89477e/?erid=2bL9aMPo2e49hMef4peVndVUPr" },
             { n: "Пироги №1", c: "food", cn: "Пироги", cl: "#8b4513", d: "Кэшбек 5% на каждую покупку (бонусами)", k: "АКЦИЯ", u: "https://dorinebeaumont.com/g/3mg2g1fv802b2db5951fbaa9cb51a6/?i=3&erid=2bL9aMPo2e49hMef4pfUmDtxa7" },
             { n: "Ollis", c: "food", cn: "Пицца", cl: "#e63946", d: "-10% по промокоду на набор трио", k: "ПИЦЦАТРИ3", u: "https://axavl.com/g/dfz9ewub582b2db5951f0e5fbe337b/?i=3&erid=2bL9aMPo2e49hMef4rrUYQppvm" },
-            { n: "BeFit", c: "fitness", cn: "Фитнес", cl: "#00a651", d: "Скидка -15% на специальные подготовительные рационы Energy и Energy Max!", k: "ADMSPORT", u: "https://uuwgc.com/g/p0g2zgy1a62b2db5951ffcd3300043/?i=3&erid=2bL9aMPo2e49hMef4rqyD1eMqy" },
+            { n: "BeFit", c: "fitness", cn: "Фитнес", cl: "#00a651", d: "Скидка -15% на специальные подготовительные рационы Energy и Energy Max!", k: "ADMSPORT", u: "https://uuwgc.com/g/qm29jzxwek2b2db5951ffcd3300043/?erid=25H8d7vbP8SRTvJZjHsUpp" },
             { n: "Польза", c: "health", cn: "Здоровье", cl: "#00b4d8", d: "Скидка 10% на второй набор при заказе 2 наборов на 1 адрес", k: "АКЦИЯ", u: "https://tywhh.com/g/wt9czweg4x2b2db5951fb6fd49dbd9/?i=3&erid=2bL9aMPo2e49hMef4pfV71R3e8" },
             { n: "Nespresso", c: "drinks", cn: "Напитки", cl: "#000000", d: "Бесплатная доставка заказов в пункт самовывоза.", k: "АКЦИЯ", u: "https://axavl.com/g/gn4hyrsx9t2b2db5951f53117c683b/?i=3&erid=2bL9aMPo2e49hMef4phyxu2Zbv" },
             { n: "Hvalwaters OLD", c: "drinks", cn: "Напитки", cl: "#2a9d8f", d: "Получайте воду дешевле или вообще бесплатно! Бонусная программа", k: "АКЦИЯ", u: "https://xmknb.com/g/istf8vajay2b2db5951f00dcac28d3/?i=3&erid=2bL9aMPo2e49hMef4pgUkgcbe8" },
@@ -227,7 +258,16 @@
         const grid = document.getElementById('grid');
         const NEW_IDS = ['BeFit','Польза','Ollis','Nespresso','Hvalwaters OLD','AliExpress'];
 
-        // HEX -> RGBA
+        // Автоопределение железа
+        (function() {
+            const cores = navigator.hardwareConcurrency || 4;
+            const mem = navigator.deviceMemory || 4;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const weak = cores <= 4 || mem <= 4 || reduced;
+            if (weak) document.body.classList.add('lite');
+            console.log(`[PROMOHUB] Ядер: ${cores}, RAM: ${mem}GB, режим: ${weak ? 'LITE' : 'FULL'}`);
+        })();
+
         function hexToRgba(hex, a) {
             const h = hex.replace('#','');
             const r = parseInt(h.substring(0,2), 16);
@@ -236,21 +276,28 @@
             return `rgba(${r},${g},${b},${a})`;
         }
 
+        function cardBg(cl) {
+            return `radial-gradient(420px 220px at 85% 0%, ${hexToRgba(cl, 0.18)}, transparent 60%)`;
+        }
+
+        function trackClick(name) {
+            const key = 'promohub_clicks';
+            const obj = JSON.parse(localStorage.getItem(key) || '{}');
+            obj[name] = (obj[name] || 0) + 1;
+            localStorage.setItem(key, JSON.stringify(obj));
+            const sum = Object.values(obj).reduce((a,b) => a+b, 0);
+            const el = document.getElementById('click-count');
+            if (el) el.innerText = sum;
+        }
+
         function render(list) {
             grid.replaceChildren();
             document.getElementById('cnt').innerText = 'Показано: ' + list.length + ' предложений';
             list.forEach((it, idx) => {
                 const card = document.createElement('div');
                 card.className = 'card';
-                card.style.animationDelay = (idx * 0.04) + 's';
-
-                // ===== ЦВЕТНОЙ ФОН В ТОН МАГАЗИНА =====
-                const c = it.cl;
-                card.style.backgroundImage = [
-                    `radial-gradient(420px 220px at 85% 0%, ${hexToRgba(c, 0.18)}, transparent 60%)`,
-                    `radial-gradient(380px 200px at 0% 100%, ${hexToRgba(c, 0.10)}, transparent 60%)`,
-                    `linear-gradient(135deg, ${hexToRgba(c, 0.06)} 0%, transparent 50%)`
-                ].join(', ');
+                card.style.animationDelay = (idx * 0.03) + 's';
+                card.style.backgroundImage = cardBg(it.cl);
 
                 const top = document.createElement('div');
                 top.className = 'ctop';
@@ -275,11 +322,19 @@
                 btn.innerText = it.k === 'АКЦИЯ' ? 'Перейти к акции' : 'Скопировать и перейти';
                 btn.onclick = () => copyGo('c' + idx, it.u, btn);
                 card.append(top, h3, p, pbox, btn);
+
                 if (NEW_IDS.includes(it.n)) {
                     const nb = document.createElement('span');
                     nb.className = 'new-badge';
                     nb.innerText = 'Новинка';
                     card.appendChild(nb);
+                }
+                if (['Ашан','FoodBand_RU','justfood'].includes(it.n)) {
+                    const hb = document.createElement('span');
+                    hb.className = 'new-badge';
+                    hb.style.background = 'linear-gradient(135deg,#ff6a00,#ff2a5f)';
+                    hb.innerText = 'Хит';
+                    card.appendChild(hb);
                 }
                 grid.appendChild(card);
             });
@@ -300,14 +355,34 @@
 
         function filter() {
             const q = document.getElementById('q').value.toLowerCase();
-            render(data.filter(it =>
+            const sort = document.getElementById('sortSelect')?.value || 'default';
+            let list = data.filter(it =>
                 (curCat === 'all' || it.c === curCat) &&
                 (!promoOnly || it.k !== 'АКЦИЯ') &&
                 (it.n.toLowerCase().includes(q) || it.d.toLowerCase().includes(q))
-            ));
+            );
+            if (sort === 'name') list = [...list].sort((a,b) => a.n.localeCompare(b.n));
+            if (sort === 'new') list = [...list].sort((a,b) => NEW_IDS.includes(b.n) - NEW_IDS.includes(a.n));
+            render(list);
+        }
+
+        function randomOffer() {
+            const it = data[Math.floor(Math.random() * data.length)];
+            alert(`🎲 Случайная акция:\n\n${it.n} — ${it.d}\n${it.k === 'АКЦИЯ' ? '(без промокода)' : 'Промокод: ' + it.k}`);
+        }
+
+        function shareSite() {
+            const url = 'https://kueess68-glitch.github.io/food-promo/';
+            if (navigator.share) {
+                navigator.share({ title: 'PROMOHUB', url }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(url);
+                alert('Ссылка скопирована: ' + url);
+            }
         }
 
         function copyGo(id, url, btn) {
+            trackClick(id);
             const txt = document.getElementById(id).innerText;
             if (txt !== 'АКЦИЯ') navigator.clipboard.writeText(txt);
             const old = btn.innerText;
@@ -322,10 +397,32 @@
             document.getElementById('topBtn').classList.toggle('show', window.scrollY > 400);
         });
 
-        // ===== СЧЁТЧИК ПОСЕЩЕНИЙ И ПОЗДРАВЛЕНИЯ (7 ДНЕЙ) =====
+        // Скидка дня (случайная)
+        (function() {
+            const it = data[Math.floor(Math.random() * data.length)];
+            const el = document.getElementById('dayDeal');
+            if (el) el.innerHTML = `🔥 Скидка дня: <b>${it.n}</b> — ${it.d}`;
+        })();
+
+        // Счётчик кликов (из localStorage)
+        (function() {
+            const obj = JSON.parse(localStorage.getItem('promohub_clicks') || '{}');
+            const sum = Object.values(obj).reduce((a,b) => a+b, 0);
+            const el = document.getElementById('click-count');
+            if (el) el.innerText = sum;
+        })();        // ===== СЧЁТЧИК ПОСЕЩЕНИЙ И ПОЗДРАВЛЕНИЯ (7 ДНЕЙ) =====
         (async function() {
             const DAYS = 7;
-            const MILESTONES = [100, 150, 250, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 20000, 50000, 75000, 100000, 200000, 500000, 750000, 1000000, 150000, 2000000, 5000000, 7500000, 10000000, 150000000, 200000000, 300000000, 500000000, 750000000, 1000000000];
+            const MILESTONES = [
+                100, 150, 250, 500, 750,
+                1000, 1500, 2000, 3000, 5000, 7500,
+                10000, 20000, 50000, 75000,
+                100000, 150000, 200000, 300000, 500000, 750000,
+                1000000, 1500000, 2000000, 3000000, 5000000, 7500000,
+                10000000, 15000000, 20000000, 30000000, 50000000, 75000000,
+                100000000, 150000000, 200000000, 300000000, 500000000, 750000000,
+                1000000000
+            ];
             const KEY_DATE = 'promohub_milestone_date';
             const KEY_LAST = 'promohub_last_milestone';
 
